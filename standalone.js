@@ -27,11 +27,23 @@ const { toStandaloneModule } = require('ata-validator/build')
 // without them, and a module then rejected `/users/:id` for a string id.
 // For one line that does the writing and the reading, see precompiled.js.
 
+// The check of a written file with its defaults. A file ata-validator 1.x wrote
+// exports the filling apart, and its validate() does not run it; one from 2.0
+// fills in validate(), and filling twice changes nothing.
+function filled(mod, useDefaults) {
+  if (!useDefaults || typeof mod.applyDefaults !== 'function') return mod.validate
+  return (data) => {
+    mod.applyDefaults(data)
+    return mod.validate(data)
+  }
+}
+
 function StandaloneValidator(options = { readMode: true }) {
   const validatorOpts = {
     coerceTypes: options.coerceTypes !== undefined ? options.coerceTypes : 'array',
     removeAdditional: options.removeAdditional !== undefined ? !!options.removeAdditional : true,
     abortEarly: options.abortEarly || false,
+    useDefaults: options.useDefaults !== false,
   }
   const hasCoercion = !!(validatorOpts.coerceTypes || validatorOpts.removeAdditional)
   if (options.readMode === true && !options.restoreFunction) {
@@ -54,7 +66,7 @@ function StandaloneValidator(options = { readMode: true }) {
           return wrapValidator(mod, hasCoercion)
         }
         if (typeof mod.validate === 'function') {
-          return wrapValidator(mod.validate, hasCoercion)
+          return wrapValidator(filled(mod, validatorOpts.useDefaults), hasCoercion)
         }
         if (mod.boolFn || mod.hybridFactory) {
           const v = Validator.fromStandalone(mod, opts.schema)
@@ -108,3 +120,4 @@ function wrapValidator(validateFn, hasCoercion) {
 }
 
 module.exports = StandaloneValidator
+module.exports.filled = filled

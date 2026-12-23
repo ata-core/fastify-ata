@@ -6,7 +6,7 @@
 // work (references, dialects, normalization), and the page reads it with
 // fromPlan from ata-validator/plan, 7 KB gzipped instead of the runtime
 // compiler. The page's verdicts, errors and filled defaults are those of
-// `new Validator(schema)` on this server, on the same ata-validator version.
+// `new Validator(schema, { useDefaults: true })` on this server, on the same ata-validator version.
 //
 //   await app.register(require('fastify-ata/plans'), { plans: { signup: signupSchema } })
 //   // GET /plans/signup -> the plan, with an ETag

@@ -34,6 +34,7 @@ const { Validator } = require('ata-validator')
 const { toStandaloneModule } = require('ata-validator/build')
 const ATA_VERSION = require('ata-validator/package.json').version
 const { expandMergePatch } = require('./merge-patch')
+const { filled } = require('./standalone')
 
 const MODES = new Set(['auto', 'read', 'write'])
 const warned = new Set()
@@ -51,6 +52,7 @@ function precompiled (options = {}) {
     coerceTypes: options.coerceTypes !== undefined ? options.coerceTypes : 'array',
     removeAdditional: options.removeAdditional !== undefined ? !!options.removeAdditional : true,
     abortEarly: options.abortEarly || false,
+    useDefaults: options.useDefaults !== false,
   }
   const hasCoercion = !!(validatorOpts.coerceTypes || validatorOpts.removeAdditional)
   const optionsKey = JSON.stringify(validatorOpts)
@@ -80,7 +82,7 @@ function precompiled (options = {}) {
       if (fn !== undefined) {
         // built already
       } else if (mode !== 'write' && fs.existsSync(file)) {
-        fn = require(file).validate
+        fn = filled(require(file), validatorOpts.useDefaults)
         stats.read++
       } else {
         if (mode === 'read') throw new Error(`fastify-ata precompiled: no compiled validator at ${file}; run the app once with ATA_PRECOMPILE=write, or use mode 'auto'`)

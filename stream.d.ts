@@ -10,6 +10,8 @@ interface FastifyAtaStreamOptions {
   contentTypes?: string[]
   /** Stop at a record's first error instead of listing all of its errors. */
   abortEarly?: boolean
+  /** Fill in the `default` of a property that is missing. Default: true. */
+  useDefaults?: boolean
   /** Forwarded to the stock JSON parser for routes without `config.records`. */
   onProtoPoisoning?: 'error' | 'remove' | 'ignore'
   onConstructorPoisoning?: 'error' | 'remove' | 'ignore'
