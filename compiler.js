@@ -32,6 +32,7 @@ function AtaCompiler() {
       schemas: externalSchemas,
       coerceTypes,
       removeAdditional,
+      useDefaults: customOptions.useDefaults !== false,
       // Fastify's ecosystem (error handlers, tests, ajv-errors consumers)
       // asserts the exact ajv error object shape; the rich fields belong to
       // the plugin path, not the default-validator path.

@@ -37,7 +37,7 @@ function recordError(failure) {
 
 function fastifyAtaStream(fastify, opts, done) {
   const types = opts.contentTypes || DEFAULT_TYPES
-  const validatorOpts = { abortEarly: opts.abortEarly || false }
+  const validatorOpts = { abortEarly: opts.abortEarly || false, useDefaults: opts.useDefaults !== false }
   const jsonParser = fastify.getDefaultJsonParser(
     opts.onProtoPoisoning || fastify.initialConfig.onProtoPoisoning || 'error',
     opts.onConstructorPoisoning || fastify.initialConfig.onConstructorPoisoning || 'error')

@@ -29,6 +29,8 @@ function fastifyAta(fastify, opts, done) {
     coerceTypes,
     removeAdditional,
     abortEarly: opts.abortEarly || false,
+    // Asked for by name: ata-validator 2.0 fills no default on its own.
+    useDefaults: opts.useDefaults !== false,
   }
 
   if (opts.prettyErrors) {

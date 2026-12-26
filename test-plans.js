@@ -41,7 +41,7 @@ async function run() {
 
   // 2. the page's answers are the server's
   const page = await fromPlan(plan)
-  const server = new Validator(signup, { richErrors: false })
+  const server = new Validator(signup, { richErrors: false, useDefaults: true })
   const docs = [{ email: 'ada@example.com', name: 'Ada', terms: true, plan: 'pro' }, { email: 'nope', name: 'A', terms: false }, { email: 'ada@example.com', name: 'Ada', terms: true, plan: 'gold', extra: 1 }, {}, 5]
   let same = 0
   for (const d of docs) {

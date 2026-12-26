@@ -12,6 +12,8 @@ interface FastifyAtaOptions {
    * only care about reject/accept.
    */
   abortEarly?: boolean
+  /** Fill in the `default` of a property that is missing. Default: true. */
+  useDefaults?: boolean
   /**
    * Install a schema error formatter that renders compiler-grade messages,
    * including the ATA error code and a did-you-mean suggestion when available.
@@ -41,6 +43,8 @@ interface PrecompiledOptions {
   coerceTypes?: boolean | 'array'
   removeAdditional?: boolean
   abortEarly?: boolean
+  /** Fill in the `default` of a property that is missing. Default: true. */
+  useDefaults?: boolean
 }
 
 interface Precompiled {

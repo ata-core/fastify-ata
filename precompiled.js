@@ -34,6 +34,7 @@ const { Validator } = require('ata-validator')
 const { toStandaloneModule } = require('ata-validator/build')
 const ATA_VERSION = require('ata-validator/package.json').version
 const { expandMergePatch } = require('./merge-patch')
+const { filled } = require('./standalone')
 
 const MODES = new Set(['auto', 'read', 'write'])
 const warned = new Set()
@@ -51,9 +52,13 @@ function precompiled (options = {}) {
     coerceTypes: options.coerceTypes !== undefined ? options.coerceTypes : 'array',
     removeAdditional: options.removeAdditional !== undefined ? !!options.removeAdditional : true,
     abortEarly: options.abortEarly || false,
+    useDefaults: options.useDefaults !== false,
   }
   const hasCoercion = !!(validatorOpts.coerceTypes || validatorOpts.removeAdditional)
-  const optionsKey = JSON.stringify(validatorOpts)
+  // The files 0.12.0 wrote on ata-validator 1.x carry the filling, so they keep
+  // the name it gave them, and a server in mode 'read' starts on them.
+  const { useDefaults, ...named } = validatorOpts
+  const optionsKey = JSON.stringify(useDefaults && ATA_VERSION.startsWith('1.') ? named : validatorOpts)
   const stats = { read: 0, written: 0, compiled: 0 }
   // One validator per file in this process: Fastify compiles a GET route's
   // schemas again for the HEAD route it adds, and two routes may share a
@@ -80,7 +85,7 @@ function precompiled (options = {}) {
       if (fn !== undefined) {
         // built already
       } else if (mode !== 'write' && fs.existsSync(file)) {
-        fn = require(file).validate
+        fn = filled(require(file), validatorOpts)
         stats.read++
       } else {
         if (mode === 'read') throw new Error(`fastify-ata precompiled: no compiled validator at ${file}; run the app once with ATA_PRECOMPILE=write, or use mode 'auto'`)

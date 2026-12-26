@@ -1,11 +1,11 @@
 {
   "name": "fastify-ata",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Fastify plugin for ata-validator: the same validation behavior as Fastify's default, route schemas compiled 17 to 21 times faster at boot, a stream parser that validates a bulk body record by record, and plans the page validates with.",
   "main": "index.js",
   "types": "index.d.ts",
   "scripts": {
-    "test": "node test.js && node test-pretty-errors.js && node test-standalone.js && node test-precompiled.js && node test-stream.js && node test-plans.js && node test-compiler.js && node test-type-provider.js && node test-t-builder.js && tsc -p tsconfig.types.json"
+    "test": "node test.js && node test-pretty-errors.js && node test-standalone.js && node test-precompiled.js && node test-stream.js && node test-plans.js && node test-compiler.js && node test-type-provider.js && node test-t-builder.js && node test-defaults.js && tsc -p tsconfig.types.json"
   },
   "repository": {
     "type": "git",
